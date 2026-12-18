@@ -40,7 +40,7 @@
           [class]="isDarkMode() ? 'text-white/70' : 'text-[#1768ac]'"
           class="text-sm max-w-xl transition-colors duration-300"
         >
-          Browse cards filtered by group: Quick access, Development, Learning resources, and Projects.
+          Browse cards filtered by group: Quick access, Development, Learning resources, Projects, and Personal.
         </p>
       </div>
 
@@ -101,6 +101,8 @@
                     ? (isDarkMode() ? 'bg-[#06bee1]/10 text-[#06bee1] border-[#06bee1]/30' : 'bg-cyan-50 text-cyan-700 border-cyan-200')
                     : card.category === 'Learn'
                     ? (isDarkMode() ? 'bg-emerald-400/10 text-emerald-300 border-emerald-400/30' : 'bg-emerald-50 text-emerald-700 border-emerald-200')
+                    : card.category === 'Personal'
+                    ? (isDarkMode() ? 'bg-pink-400/10 text-pink-300 border-pink-400/30' : 'bg-pink-50 text-pink-700 border-pink-200')
                     : (isDarkMode() ? 'bg-purple-400/10 text-purple-300 border-purple-400/30' : 'bg-purple-50 text-purple-700 border-purple-200')
                 "
                 class="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full border tracking-wide uppercase"
