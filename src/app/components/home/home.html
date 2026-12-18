@@ -1,12 +1,32 @@
 <div
   [class]="isDarkMode() ? 'bg-[#03256c] text-[#ffffff] selection:bg-[#06bee1] selection:text-[#03256c]' : 'bg-slate-100 text-[#03256c] selection:bg-[#2541b2] selection:text-white'"
-  class="min-h-screen flex flex-col font-sans transition-colors duration-300"
+  class="relative min-h-screen flex flex-col font-sans transition-colors duration-300"
 >
+  <!-- Background Image Layer (Theme-Adaptive) -->
+  <div
+    class="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-500"
+    [class]="isDarkMode() ? 'opacity-100' : 'opacity-0'"
+    style="background-image: url('/images/home-bg-dark.jpg')"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-500"
+    [class]="isDarkMode() ? 'opacity-0' : 'opacity-100'"
+    style="background-image: url('/images/home-bg-light.jpg')"
+    aria-hidden="true"
+  ></div>
+  <!-- Subtle Readability Overlay -->
+  <div
+    class="pointer-events-none fixed inset-0 transition-colors duration-300"
+    [class]="isDarkMode() ? 'bg-[#03256c]/35' : 'bg-slate-100/25'"
+    aria-hidden="true"
+  ></div>
+
   <!-- Separate Header Component -->
   <app-header [isDarkMode]="isDarkMode()" (themeToggle)="toggleTheme()" />
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
     <!-- Header Section: Title, Subtitle & Group Filters -->
     <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
@@ -145,5 +165,7 @@
   </main>
 
   <!-- Separate Footer Component -->
-  <app-footer [isDarkMode]="isDarkMode()" />
+  <div class="relative z-10">
+    <app-footer [isDarkMode]="isDarkMode()" />
+  </div>
 </div>
